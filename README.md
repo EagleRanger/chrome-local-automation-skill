@@ -12,16 +12,22 @@ Chrome 浏览器自动化 Skill：复用宿主受管标签页、页面定位与�
 
 - [chrome-local-automation](skills/chrome-local-automation/SKILL.md)
 
+## v1.0.1 更新
+
+用完整网址核对受管标签页的协议、主机、端口和路径。目标明确指定查询参数或片段时也会核对。脚本保留原有正则表达式用法，建议优先传完整网址。安装器在复制前检查冲突。
+
 ## 下载与安装
 
-从[本项目 Release](https://github.com/EagleRanger/chrome-local-automation-skill/releases/latest) 下载独立 ZIP，解压后运行：
+请在[本项目 Release](https://github.com/EagleRanger/chrome-local-automation-skill/releases/latest) 的 Assets 选择以 `chrome-local-automation-skill-v` 开头的 ZIP。核对 SHA-256 后解压到空目录。v1.0.1 安装包支持逐文件校验，在解压目录执行以下命令。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -All
+python -B .\verify_distribution.py
+pwsh -File .\install.ps1 -All -WhatIf
 ```
 
-安装器只复制本仓库的 1 个 Skill，可通过 `-Skill` 选装或 `-Destination` 指定目录。
-相同内容重复安装不变，已有不同版本拒绝覆盖；`-WhatIf` 仅预览。不启动应用、不登录、不修改其他 Skill，不自动安装软件、后端或大模型。
+校验显示 `"verified": true` 且无冲突后，执行 `pwsh -File .\install.ps1 -All`。需 PowerShell 7，文件自检需 Python 3，脚本使用 Node.js。安装器仅复制本项目的一个 Skill。可用 `-Destination` 指定空目录试装，重复安装会跳过内容相同的目录。
+
+升级前将旧版备份至 Skill 搜索路径之外，核对后先移出旧目录再安装。出现问题时先移出新版并恢复原备份。保留个人配置和其他浏览器工具。
 
 ## 使用条件与边界
 
@@ -33,4 +39,4 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -All
 
 见 [分项许可与来源](LICENSES.md)，以及各 Skill 保留的第三方说明。本包不含账号、密码、API 密钥、Cookie、生产图纸、私人日志和本机缓存。
 
-EagleRanger 提出需求和验收；OpenAI Codex 协助整理、包装与校审。控制逻辑沿用已审查版本，本次只拆分发布结构。
+EagleRanger 提出需求和验收；OpenAI Codex 协助整理、包装与校审。本次只完成离线验证。

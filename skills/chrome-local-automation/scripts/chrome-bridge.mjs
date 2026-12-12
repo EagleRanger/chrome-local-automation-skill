@@ -4,11 +4,7 @@
 // The caller supplies the runtime object; this file has no credentials,
 // no CDP/HTTP server, and no automatic login logic.
 
-function expectedRegExp(expected) {
-  if (expected instanceof RegExp) return expected;
-  return new RegExp(String(expected).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-}
-
+import {requirePage} from './require-page.mjs';
 async function ensureTab(cua, options = {}) {
   if (!cua) throw Error('A browser automation runtime object is required');
   if (options.mention) return cua.getTab({ mention: options.mention });
@@ -17,6 +13,7 @@ async function ensureTab(cua, options = {}) {
     return cua.getTab(options.tabId, extra);
   }
   if (options.browser && options.url) {
+    if (['chrome','edge'].includes(options.browser)) return cua.createBrowserTab(options.browser, options.url, {sessionName: options.sessionName || '🔎 工作页面'});
     const visible = options.visible !== false;
     return cua.createBrowserTab(options.browser, options.url, { visible });
   }
@@ -33,10 +30,10 @@ async function describeTab(tab) {
 
 async function assertPage(tab, expected) {
   const state = await describeTab(tab);
-  const pattern = expectedRegExp(expected);
-  if (!pattern.test(state.url)) {
-    throw Error(`Unexpected page: ${state.url}; expected /${pattern.source}/`);
-  }
+  if (expected instanceof RegExp) {
+    expected.lastIndex=0;
+    if (!expected.test(state.url)) throw Error('Unexpected page');
+  } else requirePage(state.url, expected);
   await tab.playwright.domSnapshot();
   return state;
 }

@@ -3,6 +3,9 @@ name: chrome-local-automation
 description: Connect app-specific browser skills to an already connected Chrome session through managed tabs and DOM automation. Use for reusable tab setup, click/readback helpers, and web workflow control; not for standalone CDP, background HTTP control, account login, or credential storage.
 ---
 
+字符串目标请提供完整 HTTP(S) 地址，按协议、主机和路径核对。正则仅供已明确约束的读取任务。每次上传、点击提交前重新检查，标签页发生变化时停止。
+
+
 # Chrome local automation bridge
 
 Use this Skill as the common bridge between Chrome and software-specific browser workflows. It assumes Chrome is already connected to the host automation runtime and keeps login, two-factor authentication, paid submissions, and account selection under explicit user control. It does not provide a standalone CDP server, HTTP bridge, or headless background controller.
